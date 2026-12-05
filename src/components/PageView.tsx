@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Briefcase, Gamepad2, GraduationCap, Heart, Mail, MapPin, Moon, School, ShieldCheck, Snowflake, Tv, Trophy } from "lucide-react";
 import type { ReactNode } from "react";
-import type { PageKey } from "@/i18n/content";
+import { CONTACT_EMAIL, type PageKey } from "@/i18n/content";
 import { useLang } from "./useLang";
 import { pageTo } from "./SiteLayout";
 
 function Card({ icon, title, children, i = 0 }: { icon: ReactNode; title: string; children: ReactNode; i?: number }) {
   return (
-    <article style={{ animationDelay: `${80 * i + 100}ms` }} className="animate-fade-in rounded-2xl border border-border bg-card p-6 shadow-frost transition-transform duration-300 hover:-translate-y-1">
-      <div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary">{icon}</div>
+    <article style={{ animationDelay: `${80 * i + 100}ms` }} className="animate-fade-in rounded-sm border border-border bg-card p-6 transition-colors hover:border-primary/60">
+      <div className="mb-4 grid h-11 w-11 place-items-center rounded-sm bg-secondary text-primary">{icon}</div>
       <h3 className="font-display text-lg font-semibold text-card-foreground">{title}</h3>
       <div className="mt-2 text-muted-foreground">{children}</div>
     </article>
@@ -36,17 +36,17 @@ export function PageView({ page }: { page: PageKey }) {
     return (
       <section aria-labelledby="h">
         <div className="animate-fade-in max-w-3xl">
-          <p className="mb-4 inline-block rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">{t.home.kicker}</p>
+          <p className="mb-4 inline-block rounded-sm bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">{t.home.kicker}</p>
           <h1 id="h" className="font-display text-5xl font-bold leading-tight tracking-tight text-foreground md:text-7xl">{t.home.name}</h1>
           <p className="mt-6 text-xl leading-relaxed text-muted-foreground">{t.home.lead}</p>
-          <Link to={pageTo("education")} params={{ lang }} className="group mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-frost transition-transform hover:-translate-y-0.5">
+          <Link to={pageTo("education")} params={{ lang }} className="group mt-8 inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
             {t.home.cta}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
           </Link>
         </div>
         <dl className="mt-16 grid gap-4 sm:grid-cols-3">
           {t.home.facts.map((f, i) => (
-            <div key={f.title} style={{ animationDelay: `${80 * i + 200}ms` }} className="animate-fade-in flex items-center gap-4 rounded-2xl border border-border bg-card p-5">
+            <div key={f.title} style={{ animationDelay: `${80 * i + 200}ms` }} className="animate-fade-in flex items-center gap-4 rounded-sm border border-border bg-card p-5">
               <span className="text-primary [&>svg]:h-5 [&>svg]:w-5" aria-hidden>{icons[i]}</span>
               <div>
                 <dt className="text-sm text-muted-foreground">{f.title}</dt>
@@ -80,11 +80,12 @@ export function PageView({ page }: { page: PageKey }) {
         <Header title={t.nav.contact} intro={c.intro} />
         <div className="grid gap-6 md:grid-cols-2">
           <Card icon={<Mail />} title={c.email}>
-            {/* Placeholder: real email address to be added */}
-            <a href="mailto:" className="mt-1 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">
+            <p className="mb-4">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-primary underline-offset-4 hover:underline">{CONTACT_EMAIL}</a>
+            </p>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="mt-1 inline-flex items-center gap-2 rounded-sm bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
               <Mail className="h-4 w-4" aria-hidden /> {c.email}
             </a>
-            <p className="mt-4"><Tbd label={c.emailNote} /></p>
           </Card>
           <Card i={1} icon={<ShieldCheck />} title={c.privacyTitle}>
             <ul className="list-disc space-y-2 pl-5">{c.privacy.map((p) => <li key={p}>{p}</li>)}</ul>
@@ -115,7 +116,7 @@ export function PageView({ page }: { page: PageKey }) {
           </h2>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {t.education.subjects.map((s, i) => (
-              <li key={s.title} style={{ animationDelay: `${40 * i}ms` }} className="animate-fade-in rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50">
+              <li key={s.title} style={{ animationDelay: `${40 * i}ms` }} className="animate-fade-in rounded-sm border border-border bg-card p-4 transition-colors hover:border-primary/50">
                 <p className="font-semibold text-card-foreground">{s.title}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{s.text}</p>
               </li>

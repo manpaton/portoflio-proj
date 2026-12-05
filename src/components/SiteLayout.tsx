@@ -1,6 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { Menu, Moon, Snowflake, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { LANGS, PAGES, content, type PageKey } from "@/i18n/content";
 import { useLang } from "./useLang";
 
@@ -18,7 +18,7 @@ function LangSwitcher() {
   const { lang, t } = useLang();
   const page = currentPage(useLocation().pathname);
   return (
-    <nav aria-label={t.ui.language} className="flex rounded-full border border-border bg-card/60 p-1 text-xs font-semibold">
+    <nav aria-label={t.ui.language} className="flex rounded-sm border border-border bg-card p-1 text-xs font-semibold">
       {LANGS.map((l) => (
         <Link
           key={l}
@@ -28,7 +28,7 @@ function LangSwitcher() {
           lang={l}
           aria-current={l === lang ? "true" : undefined}
           title={content[l].langName}
-          className={`rounded-full px-3 py-1.5 uppercase transition-colors ${l === lang ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+          className={`rounded-sm px-3 py-1.5 uppercase transition-colors ${l === lang ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
         >
           {l}
         </Link>
@@ -51,7 +51,7 @@ function ThemeToggle({ label }: { label: string }) {
         document.documentElement.classList.toggle("dark", next);
         try { localStorage.setItem("theme", next ? "dark" : "light"); } catch { /* ignore */ }
       }}
-      className="grid h-9 w-9 place-items-center rounded-full border border-border text-foreground transition-colors hover:bg-accent"
+      className="grid h-9 w-9 place-items-center rounded-sm border border-border text-foreground transition-colors hover:bg-accent"
     >
       {dark ? <Sun className="h-4 w-4" aria-hidden /> : <Moon className="h-4 w-4" aria-hidden />}
     </button>
@@ -71,30 +71,29 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       params={{ lang }}
       activeOptions={{ exact: true }}
       activeProps={{ className: "text-foreground after:scale-x-100", "aria-current": "page" }}
-      className="relative py-1 text-sm font-medium text-muted-foreground transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:text-foreground hover:after:scale-x-100"
+      className="relative whitespace-nowrap py-1 text-sm font-medium text-muted-foreground transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:text-foreground hover:after:scale-x-100"
     >
       {t.nav[p.key]}
     </Link>
   ));
 
   return (
-    <div className="frost-bg flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">
         {t.ui.skip}
       </a>
-      <header className="sticky top-0 z-40 border-b border-border bg-background/75 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-border bg-background">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-          <Link to="/$lang" params={{ lang }} className="flex items-center gap-2 font-display text-lg font-bold text-foreground">
-            <Snowflake className="h-5 w-5 text-primary" aria-hidden />
+          <Link to="/$lang" params={{ lang }} className="shrink-0 whitespace-nowrap font-display text-lg font-bold text-foreground">
             {t.siteName}
           </Link>
-          <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">{links}</nav>
-          <div className="flex items-center gap-2">
+          <nav aria-label="Main" className="hidden items-center gap-6 min-[1100px]:flex">{links}</nav>
+          <div className="flex shrink-0 items-center gap-2">
             <LangSwitcher />
             <ThemeToggle label={t.ui.theme} />
             <button
               type="button"
-              className="grid h-9 w-9 place-items-center rounded-full border border-border lg:hidden"
+              className="grid h-9 w-9 place-items-center rounded-sm border border-border min-[1100px]:hidden"
               aria-label={open ? t.ui.close : t.ui.menu}
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -105,7 +104,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
         {open && (
-          <nav id="mobile-menu" aria-label="Mobile" className="animate-fade-in flex flex-col gap-3 border-t border-border px-5 py-4 lg:hidden">
+          <nav id="mobile-menu" aria-label="Mobile" className="animate-fade-in flex flex-col gap-3 border-t border-border px-5 py-4 min-[1100px]:hidden">
             {links}
           </nav>
         )}

@@ -24,7 +24,7 @@ export type Dict = {
   interests: { intro: string; items: Item[] };
   achievements: { intro: string; items: Item[]; more: string };
   plans: { intro: string; items: Item[] };
-  contact: { intro: string; email: string; emailNote: string; privacyTitle: string; privacy: string[] };
+  contact: { intro: string; email: string; privacyTitle: string; privacy: string[] };
 };
 
 export const content: Record<Lang, Dict> = {
@@ -32,11 +32,11 @@ export const content: Record<Lang, Dict> = {
     "langName": "Қазақша",
     "siteName": "Өмірби Манас",
     "nav": {
-      "home": "Басты бет",
+      "home": "Басты",
       "education": "Білім",
       "interests": "Қызығушылықтар",
       "achievements": "Жетістіктер",
-      "plans": "Болашақ жоспарлар",
+      "plans": "Жоспарлар",
       "contact": "Байланыс"
     },
     "ui": {
@@ -50,9 +50,9 @@ export const content: Record<Lang, Dict> = {
       "next": "Келесі"
     },
     "home": {
-      "kicker": "Студент портфолиосы",
+      "kicker": "Студенттің портфолиосы",
       "name": "Өмірби Манас",
-      "lead": "Сәлем! Мен ҚБТУ-дың «Есептеу техникасы және бағдарламалық қамтамасыз ету» мамандығының 3-курс студентімін. Код арқылы жаңа нәрсе жасағанды ұнатамын, ал бос уақытымда ойын ойнап, аниме көріп, суық мезгілдің рахатын көремін.",
+      "lead": "Сәлем! Мен ҚБТУ-дың «Есептеу техникасы және бағдарламалық қамтамасыз ету» мамандығы бойынша 3-курс студентімін. Код жазып, бірдеңе жасағанды ұнатамын. Бос уақытымда компьютерлік ойын ойнаймын, аниме көремін, қыс мезгілін жақсы көремін.",
       "facts": [
         {
           "title": "Туған жерім",
@@ -78,14 +78,14 @@ export const content: Record<Lang, Dict> = {
           "text": "Қазір ҚБТУ-да «Есептеу техникасы және бағдарламалық қамтамасыз ету» мамандығы бойынша 3-курста оқимын. Мұнда бағдарламалаудың, математиканың және компьютерлік жүйелердің негіздерін меңгеріп жүрмін."
         },
         {
-          "title": "Шымкент қаласындағы № 47 мектеп",
-          "text": "Шымкентте дүниеге келіп, Батыс Қазақстандағы Бейнеуде өстім. Кейін Шымкентке қайта оралып, № 47 мектепті бітірдім де, ҚБТУ-ға түстім."
+          "title": "Шымкенттегі № 47 мектеп",
+          "text": "Шымкентте дүниеге келдім, ал Батыс Қазақстандағы Бейнеуде өстім. Кейін отбасым Шымкентке оралды, мен осында № 47 мектепті бітіріп, ҚБТУ-ға түстім."
         }
       ],
       "subjects": [
         {
           "title": "Бағдарламалау негіздері I және II",
-          "text": "Бағдарламалаудың негізгі ұғымдары: айнымалылар, шарттар, циклдер, функциялар."
+          "text": "Айнымалылар, шарттар, циклдер және функциялар."
         },
         {
           "title": "ICPC спорттық бағдарламалау",
@@ -113,7 +113,7 @@ export const content: Record<Lang, Dict> = {
         },
         {
           "title": "Веб-әзірлеу",
-          "text": "Веб-беттер мен веб-қосымшаларды жасау негіздері."
+          "text": "Веб-беттер мен веб-қосымшалар жасау негіздері."
         },
         {
           "title": "Статистика",
@@ -142,7 +142,7 @@ export const content: Record<Lang, Dict> = {
         },
         {
           "title": "Тыныштық",
-          "text": "Оңаша, тыныш уақытты қадірлеймін. Ол маған тынығып, күш жинауға көмектеседі."
+          "text": "Оңаша, тыныш уақытты қадірлеймін. Ол маған демалып, күш жинауға көмектеседі."
         },
         {
           "title": "Қыс",
@@ -154,11 +154,11 @@ export const content: Record<Lang, Dict> = {
       "intro": "Осы уақытқа дейін қол жеткізгенім.",
       "items": [
         {
-          "title": "ҚБТУ-дағы еріктілер курсы",
-          "text": "ҚБТУ-да еріктілер курсын аяқтадым."
+          "title": "Волонтерлік қызмет курсы",
+          "text": "ҚБТУ-да волонтерлік қызмет курсын аяқтадым."
         }
       ],
-      "more": "Өсіп-жетілген сайын жаңа жетістіктер қосыла береді."
+      "more": "Дамыған сайын жаңа жетістіктер қосыла береді."
     },
     "plans": {
       "intro": "Болашақта неге ұмтыламын.",
@@ -180,7 +180,6 @@ export const content: Record<Lang, Dict> = {
     "contact": {
       "intro": "Менімен электрондық пошта арқылы хабарласқан ыңғайлы.",
       "email": "Хат жазу",
-      "emailNote": "Пошта мекенжайы: кейін қосылады",
       "privacyTitle": "Құпиялылық",
       "privacy": [
         "Сайтта телефон нөмірім, үй мекенжайым және туған күнім жарияланбайды.",
@@ -340,7 +339,6 @@ export const content: Record<Lang, Dict> = {
     "contact": {
       "intro": "Лучше всего связаться со мной по электронной почте.",
       "email": "Написать письмо",
-      "emailNote": "Адрес почты: будет добавлен",
       "privacyTitle": "Конфиденциальность",
       "privacy": [
         "На сайте не публикуются мой номер телефона, домашний адрес и дата рождения.",
@@ -500,7 +498,6 @@ export const content: Record<Lang, Dict> = {
     "contact": {
       "intro": "The best way to reach me is by email.",
       "email": "Write an email",
-      "emailNote": "Email address: to be added",
       "privacyTitle": "Privacy",
       "privacy": [
         "This site does not publish my phone number, home address or date of birth.",
@@ -510,4 +507,7 @@ export const content: Record<Lang, Dict> = {
   }
 };
 
-export const pageTitle = (lang: Lang, key: PageKey) => `${content[lang].nav[key]} — ${content[lang].siteName}`;
+export const CONTACT_EMAIL = "contact@example.com";
+
+export const pageTitle = (lang: Lang, key: PageKey) =>
+  `${content[lang].nav[key]}${lang === "kk" ? " | " : " — "}${content[lang].siteName}`;
