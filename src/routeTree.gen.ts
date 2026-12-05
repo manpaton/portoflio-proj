@@ -10,33 +10,120 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LangRouteImport } from './routes/$lang'
+import { Route as LangIndexRouteImport } from './routes/$lang.index'
+import { Route as LangAchievementsRouteImport } from './routes/$lang.achievements'
+import { Route as LangContactRouteImport } from './routes/$lang.contact'
+import { Route as LangEducationRouteImport } from './routes/$lang.education'
+import { Route as LangInterestsRouteImport } from './routes/$lang.interests'
+import { Route as LangPlansRouteImport } from './routes/$lang.plans'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangRoute = LangRouteImport.update({
+  id: '/$lang',
+  path: '/$lang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangIndexRoute = LangIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangAchievementsRoute = LangAchievementsRouteImport.update({
+  id: '/achievements',
+  path: '/achievements',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangContactRoute = LangContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangEducationRoute = LangEducationRouteImport.update({
+  id: '/education',
+  path: '/education',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangInterestsRoute = LangInterestsRouteImport.update({
+  id: '/interests',
+  path: '/interests',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangPlansRoute = LangPlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => LangRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$lang': typeof LangRouteWithChildren
+  '/$lang/achievements': typeof LangAchievementsRoute
+  '/$lang/contact': typeof LangContactRoute
+  '/$lang/education': typeof LangEducationRoute
+  '/$lang/interests': typeof LangInterestsRoute
+  '/$lang/plans': typeof LangPlansRoute
+  '/$lang/': typeof LangIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$lang/achievements': typeof LangAchievementsRoute
+  '/$lang/contact': typeof LangContactRoute
+  '/$lang/education': typeof LangEducationRoute
+  '/$lang/interests': typeof LangInterestsRoute
+  '/$lang/plans': typeof LangPlansRoute
+  '/$lang': typeof LangIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$lang': typeof LangRouteWithChildren
+  '/$lang/achievements': typeof LangAchievementsRoute
+  '/$lang/contact': typeof LangContactRoute
+  '/$lang/education': typeof LangEducationRoute
+  '/$lang/interests': typeof LangInterestsRoute
+  '/$lang/plans': typeof LangPlansRoute
+  '/$lang/': typeof LangIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/$lang'
+    | '/$lang/achievements'
+    | '/$lang/contact'
+    | '/$lang/education'
+    | '/$lang/interests'
+    | '/$lang/plans'
+    | '/$lang/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/$lang/achievements'
+    | '/$lang/contact'
+    | '/$lang/education'
+    | '/$lang/interests'
+    | '/$lang/plans'
+    | '/$lang'
+  id:
+    | '__root__'
+    | '/'
+    | '/$lang'
+    | '/$lang/achievements'
+    | '/$lang/contact'
+    | '/$lang/education'
+    | '/$lang/interests'
+    | '/$lang/plans'
+    | '/$lang/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LangRoute: typeof LangRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +135,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang': {
+      id: '/$lang'
+      path: '/$lang'
+      fullPath: '/$lang'
+      preLoaderRoute: typeof LangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/': {
+      id: '/$lang/'
+      path: '/'
+      fullPath: '/$lang/'
+      preLoaderRoute: typeof LangIndexRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/achievements': {
+      id: '/$lang/achievements'
+      path: '/achievements'
+      fullPath: '/$lang/achievements'
+      preLoaderRoute: typeof LangAchievementsRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/contact': {
+      id: '/$lang/contact'
+      path: '/contact'
+      fullPath: '/$lang/contact'
+      preLoaderRoute: typeof LangContactRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/education': {
+      id: '/$lang/education'
+      path: '/education'
+      fullPath: '/$lang/education'
+      preLoaderRoute: typeof LangEducationRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/interests': {
+      id: '/$lang/interests'
+      path: '/interests'
+      fullPath: '/$lang/interests'
+      preLoaderRoute: typeof LangInterestsRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/plans': {
+      id: '/$lang/plans'
+      path: '/plans'
+      fullPath: '/$lang/plans'
+      preLoaderRoute: typeof LangPlansRouteImport
+      parentRoute: typeof LangRoute
+    }
   }
 }
 
+interface LangRouteChildren {
+  LangAchievementsRoute: typeof LangAchievementsRoute
+  LangContactRoute: typeof LangContactRoute
+  LangEducationRoute: typeof LangEducationRoute
+  LangInterestsRoute: typeof LangInterestsRoute
+  LangPlansRoute: typeof LangPlansRoute
+  LangIndexRoute: typeof LangIndexRoute
+}
+
+const LangRouteChildren: LangRouteChildren = {
+  LangAchievementsRoute: LangAchievementsRoute,
+  LangContactRoute: LangContactRoute,
+  LangEducationRoute: LangEducationRoute,
+  LangInterestsRoute: LangInterestsRoute,
+  LangPlansRoute: LangPlansRoute,
+  LangIndexRoute: LangIndexRoute,
+}
+
+const LangRouteWithChildren = LangRoute._addFileChildren(LangRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LangRoute: LangRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

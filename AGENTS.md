@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Site text lives only in src/i18n/content.ts (kk/ru/en); routes are /$lang/<page> so the language switcher keeps the current page. Why: translations separate from layout.
+- Only use facts the owner provided; missing info shows a "To be added" placeholder. Why: owner forbids invented claims.
