@@ -64,12 +64,11 @@ export function PageView({ page }: { page: PageKey }) {
       <section>
         <Header title={t.nav.achievements} intro={t.achievements.intro} />
         <div className="grid gap-6 md:grid-cols-2">
-          {t.achievements.sections.map((s, i) => (
-            <Card key={s} i={i} icon={i === 0 ? <Trophy /> : <BookOpen />} title={s}>
-              <Tbd label={t.ui.tbd} />
-            </Card>
+          {t.achievements.items.map((it, i) => (
+            <Card key={it.title} i={i} icon={<Trophy />} title={it.title}>{it.text}</Card>
           ))}
         </div>
+        <p className="animate-fade-in mt-8 text-muted-foreground">{t.achievements.more}</p>
       </section>
     );
   }
@@ -109,6 +108,21 @@ export function PageView({ page }: { page: PageKey }) {
           <Card key={it.title} i={i} icon={icons[i]} title={it.title}>{it.text}</Card>
         ))}
       </div>
+      {page === "education" && (
+        <div className="mt-16">
+          <h2 className="animate-fade-in mb-6 flex items-center gap-3 font-display text-2xl font-bold text-foreground">
+            <BookOpen className="h-6 w-6 text-primary" aria-hidden /> {t.education.subjectsTitle}
+          </h2>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {t.education.subjects.map((s, i) => (
+              <li key={s.title} style={{ animationDelay: `${40 * i}ms` }} className="animate-fade-in rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50">
+                <p className="font-semibold text-card-foreground">{s.title}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{s.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }
