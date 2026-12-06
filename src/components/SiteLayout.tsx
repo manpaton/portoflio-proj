@@ -28,7 +28,7 @@ function LangSwitcher() {
           lang={l}
           aria-current={l === lang ? "true" : undefined}
           title={content[l].langName}
-          className={`rounded-sm px-3 py-1.5 uppercase transition-colors ${l === lang ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+          className={`rounded-sm px-2 py-1.5 uppercase sm:px-3 transition-colors ${l === lang ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
         >
           {l}
         </Link>
@@ -83,12 +83,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         {t.ui.skip}
       </a>
       <header className="sticky top-0 z-40 border-b border-border bg-background">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-          <Link to="/$lang" params={{ lang }} className="shrink-0 whitespace-nowrap font-display text-lg font-bold text-foreground">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-5">
+          <Link to="/$lang" params={{ lang }} className="min-w-0 truncate whitespace-nowrap font-display text-base font-bold text-foreground sm:text-lg">
             {t.siteName}
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-6 min-[1100px]:flex">{links}</nav>
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <LangSwitcher />
             <ThemeToggle label={t.ui.theme} />
             <button
