@@ -31,3 +31,35 @@ use the editor.
 
 - Site text lives only in src/i18n/content.ts (kk/ru/en); routes are /$lang/<page> so the language switcher keeps the current page. Why: translations separate from layout.
 - Only use facts the owner provided; missing info shows a "To be added" placeholder. Why: owner forbids invented claims.
+
+## Project scope (Manas Omirbi personal website)
+
+Trilingual (Kazakh, Russian, English) personal portfolio, 6 pages, no backend, no login, no data collection. Hosted free on InfinityFree (static files).
+
+## Commands
+
+- Install: `npm install --legacy-peer-deps`
+- Dev server: `npm run dev`
+- Static production build: `npm run build` (output in `.output/public`; copy `_shell.html` as `index.html` plus `assets/`, `favicon.ico`, `robots.txt` and `.htaccess` to `htdocs`)
+- Tests: `npm test`
+
+## Conventions
+
+- All visible text lives in `src/i18n/content.ts` for kk, ru and en. Never hard-code text in components.
+- Routes are `/$lang/<page>` so the language switcher keeps the visitor on the same page.
+- `<html lang>` and the page title must follow the active language (see `src/components/useLang.ts`).
+- Palette: near-black/gray surfaces, one red accent; keep WCAG AA contrast in both themes.
+- Never publish: phone, address, date of birth, student ID, grades, GPA, documents.
+- Only facts provided by the owner; no invented achievements or skills.
+- No secrets in the repository; no analytics or tracking scripts.
+
+## Acceptance criteria
+
+- AC-01 Language switch on any page keeps the same page (kk/ru/en).
+- AC-02 Education page shows KBTU, major and School No. 47.
+- AC-03 Subject list has names only: no grades, scores or GPA.
+- AC-04 On a 360 px screen the menu opens and nothing overflows horizontally.
+- AC-05 Contact page has a mailto link and no phone or address.
+- AC-06 Theme toggle works and text stays readable in both themes.
+- Public site must open over HTTPS and direct links like `/kk/education` must not return 404.
+
