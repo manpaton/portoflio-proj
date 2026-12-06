@@ -48,7 +48,7 @@ Trilingual (Kazakh, Russian, English) personal portfolio, 6 pages, no backend, n
 - All visible text lives in `src/i18n/content.ts` for kk, ru and en. Never hard-code text in components.
 - Routes are `/$lang/<page>` so the language switcher keeps the visitor on the same page.
 - `<html lang>` and the page title must follow the active language (see `src/components/useLang.ts`).
-- Palette: near-black/gray surfaces, one red accent; keep WCAG AA contrast in both themes.
+- Palette: flat near-black/gray surfaces, 1px borders, 2-4px radius, one red accent (#d7263d); no glows, gradients or shadows. Why: owner wants a hand-designed look.
 - Never publish: phone, address, date of birth, student ID, grades, GPA, documents.
 - Only facts provided by the owner; no invented achievements or skills.
 - No secrets in the repository; no analytics or tracking scripts.
